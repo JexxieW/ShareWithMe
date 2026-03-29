@@ -1,0 +1,212 @@
+.post {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+}
+
+.post:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.post-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: #999;
+}
+
+.post-views,
+.post-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.post-delete {
+  background: #f5f5f5;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #999;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.post-delete:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+.post-content {
+  margin-bottom: 16px;
+}
+
+.post-note {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.post-link {
+  display: inline-block;
+  color: #667eea;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  background: #f0f4ff;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.post-link:hover {
+  background: #e0e8ff;
+  transform: translateX(2px);
+}
+
+/* 评论区域 */
+.post-comments-section {
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.comments-header h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.show-comments-btn {
+  width: 100%;
+  padding: 10px;
+  background: none;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  color: #667eea;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+.show-comments-btn:hover {
+  background: #f0f4ff;
+  border-color: #667eea;
+}
+
+.comments-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.comment {
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border-left: 3px solid #667eea;
+}
+
+.comment-text {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.comment-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-size: 13px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.comment-button {
+  padding: 8px 16px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.comment-button:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-1px);
+}
+
+.comment-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+  .post {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .post-meta {
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .post-note {
+    font-size: 15px;
+  }
+
+  .comment-form {
+    flex-direction: column;
+  }
+
+  .comment-button {
+    width: 100%;
+  }
+}
