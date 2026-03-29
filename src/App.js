@@ -8,7 +8,7 @@ function App() {
 
   // 从 localStorage 加载数据
   useEffect(() => {
-    const savedPosts = localStorage.getItem('piaoPosts');
+    const savedPosts = localStorage.getItem('shareWithMePosts');
     if (savedPosts) {
       try {
         setPosts(JSON.parse(savedPosts));
@@ -20,7 +20,7 @@ function App() {
 
   // 保存数据到 localStorage
   useEffect(() => {
-    localStorage.setItem('piaoPosts', JSON.stringify(posts));
+    localStorage.setItem('shareWithMePosts', JSON.stringify(posts));
   }, [posts]);
 
   // 添加新帖子
@@ -78,7 +78,7 @@ function App() {
   return (
     <div className="App">
       <header className="app-header">
-        <h1>漂</h1>
+        <h1>ShareWithMe</h1>
         <p>低压力分享，有人回应就够了</p>
       </header>
 
@@ -88,7 +88,7 @@ function App() {
         <div className="posts-container">
           {activePosts.length === 0 ? (
             <div className="empty-state">
-              <p>还没有漂呢，来发第一个吧～</p>
+              <p>还没有分享呢，来发第一个吧～</p>
             </div>
           ) : (
             activePosts.map((post) => (

@@ -54,7 +54,7 @@ function Post({ post, onViewPost, onAddComment, onDeletePost }) {
   };
 
   const handleDeletePost = () => {
-    if (window.confirm('确定要删除这条漂吗？')) {
+    if (window.confirm('确定要删除这条分享吗？')) {
       onDeletePost(post.id);
     }
   };

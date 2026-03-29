@@ -6,6 +6,16 @@ function PostForm({ onAddPost }) {
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
 
+  const extractUrl = (text) => {
+    // 从文本中提取 http 或 https 开头的链接
+    const urlPattern = /(https?:\/\/[^\s]+)/g;
+    const matches = text.match(urlPattern);
+    if (matches) {
+      return matches[0]; // 返回第一个找到的链接
+    }
+    return null;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
@@ -16,37 +26,24 @@ function PostForm({ onAddPost }) {
       return;
     }
 
-    if (!note.trim()) {
-      setError('写一句话备注吧');
+    // 尝试从输入文本中提取链接
+    const extractedUrl = extractUrl(link);
+    if (!extractedUrl) {
+      setError('看起来没有找到链接，请检查粘贴的内容');
       return;
     }
 
-    // 验证链接格式（简单检查）
-    if (!isValidUrl(link)) {
-      setError('请输入有效的链接');
-      return;
-    }
-
-    onAddPost({ link: link.trim(), note: note.trim() });
+    onAddPost({ link: extractedUrl, note: note.trim() });
     setLink('');
     setNote('');
-  };
-
-  const isValidUrl = (string) => {
-    try {
-      new URL(string);
-      return true;
-    } catch (_) {
-      return false;
-    }
   };
 
   return (
     <form className="post-form" onSubmit={handleSubmit}>
       <div className="form-group">
         <input
-          type="url"
-          placeholder="小红书链接"
+          type="text"
+          placeholder="粘贴小红书链接或分享文本（会自动提取链接）"
           value={link}
           onChange={(e) => setLink(e.target.value)}
           className="form-input"
@@ -55,7 +52,7 @@ function PostForm({ onAddPost }) {
 
       <div className="form-group">
         <textarea
-          placeholder="一句话备注"
+          placeholder="一句话备注（可选）"
           value={note}
           onChange={(e) => setNote(e.target.value)}
           className="form-textarea"
@@ -68,7 +65,7 @@ function PostForm({ onAddPost }) {
       {error && <div className="form-error">{error}</div>}
 
       <button type="submit" className="form-button">
-        漂出去
+        分享出去
       </button>
     </form>
   );
